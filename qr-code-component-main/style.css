@@ -1,0 +1,56 @@
+@import url('https://googleapis.com');
+
+:root {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    --white: hsl(0, 0%, 100%);
+    --slate300: hsl(212, 45%, 89%);
+    --slate500: hsl(216, 15%, 48%);
+    --slate900: hsl(218, 44%, 22%);
+    background-color: var(--slate300);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+    margin: 100px;
+    padding: 0;
+}
+
+.container {
+    width: 320px;
+    height: 480px;
+    background-color: var(--white);
+    margin: auto;
+    margin-bottom: 100px;
+    border-radius: 15px;
+    padding: 0 15px;
+    box-shadow: 0 2px 50px var(--slate500);
+}
+
+img.qr {
+    width: 290px;
+    margin: 15px auto 5px;
+    border-radius: 10px;
+}
+
+h1 {
+    color: var(--slate900);
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 0 20px;
+}
+
+p {
+    color: var(--slate500);
+    font-weight: 400;
+    text-align: center;
+    padding: 0 15px;
+}
+
+footer {
+    text-align: center;
+}
