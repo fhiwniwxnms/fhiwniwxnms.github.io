@@ -1,0 +1,44 @@
+name: Evening summary bot
+
+on:
+  schedule:
+    # ВНИМАНИЕ: расписание GitHub Actions задаётся в UTC, часовых поясов нет.
+    # 18:00 UTC = 21:00 по Москве (UTC+3, без перехода на летнее время).
+    # Если живёшь в другом поясе — пересчитай под себя (см. README).
+    - cron: "0 18 * * *"
+  workflow_dispatch: {}  # позволяет запускать вручную из вкладки Actions
+
+jobs:
+  send-summary:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore Google service account file
+        run: echo "${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON_BASE64 }}" | base64 -d > service_account.json
+
+      - name: Send evening summary
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GOOGLE_SERVICE_ACCOUNT_FILE: service_account.json
+          GOOGLE_CALENDAR_ID: ${{ secrets.GOOGLE_CALENDAR_ID }}
+          OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
+          OPENWEATHER_LAT: ${{ secrets.OPENWEATHER_LAT }}
+          OPENWEATHER_LON: ${{ secrets.OPENWEATHER_LON }}
+          TWOGIS_API_KEY: ${{ secrets.TWOGIS_API_KEY }}
+          HOME_ADDRESS: ${{ secrets.HOME_ADDRESS }}
+          TRAVEL_MODE: transit
+          GETTING_READY_MINUTES: "60"
+          TRAVEL_BUFFER_MINUTES: "20"
+          TIMEZONE: "Europe/Moscow"
+        run: python main.py
