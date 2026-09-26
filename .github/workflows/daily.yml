@@ -5,7 +5,7 @@ on:
     # ВНИМАНИЕ: расписание GitHub Actions задаётся в UTC, часовых поясов нет.
     # 18:00 UTC = 21:00 по Москве (UTC+3, без перехода на летнее время).
     # Если живёшь в другом поясе — пересчитай под себя (см. README).
-    - cron: "0 18 * * *"
+    - cron: "0 20 * * *"
   workflow_dispatch: {}  # позволяет запускать вручную из вкладки Actions
 
 jobs:
@@ -38,7 +38,7 @@ jobs:
           TWOGIS_API_KEY: ${{ secrets.TWOGIS_API_KEY }}
           HOME_ADDRESS: ${{ secrets.HOME_ADDRESS }}
           TRAVEL_MODE: transit
-          GETTING_READY_MINUTES: "60"
-          TRAVEL_BUFFER_MINUTES: "20"
+          GETTING_READY_MINUTES: "90"
+          TRAVEL_BUFFER_MINUTES: "70"
           TIMEZONE: "Europe/Moscow"
         run: python main.py
